@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-522-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic5222",
+  "ontologySha256": "9744aaa36fbba399c3c472dbbe120cc1a6d4231f0779970c5fea3eb41c95c909",
+  "ontologyMetadataSha256": "070c3ac0f96f3e5fbee1920bba208c304d2fbf96620ad11010048a1f9a22ebd9",
+  "sdkTreeSha256": "8ef651ffb6d93f30e00e653ce0f50aa201cdab61c09ed69f6227f31579e26ec2",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "58db6c7d689960249abf6b159d8bd90c188c4836905658091077904b27c6ccf1"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "9d543c180959442dc4c458c8448839a9f2abad5d5a8aaada9bef40ef01acbafd"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "641ca6d4aefeeb38d8163a85cbdec4d9fd3ee22e11bfb281f13a48438fbd0dd7"
+    },
+    {
+      "path": "sdk/ontology/actions/assignBerthToVessel.ts",
+      "sha256": "b043f906b58f754b5a19a34af9411fa3747125c245dc957495346ff88ba5db8f"
+    },
+    {
+      "path": "sdk/ontology/actions/bookPilotageService.ts",
+      "sha256": "0734e4e3ea2e50320db00c5910195f097f514bf60ee4e22134c4fc77da5d476d"
+    },
+    {
+      "path": "sdk/ontology/actions/flagNavigationSafetyConcern.ts",
+      "sha256": "bec331f69c52ed4bdc402921dc8a35b7e3380eec15576df32e8cff2271c76b33"
+    },
+    {
+      "path": "sdk/ontology/actions/grantNavigationClearance.ts",
+      "sha256": "27bc5ae4356b4f65e93d7af3e54276cace90eef41dc3a01138cf50c475d67668"
+    },
+    {
+      "path": "sdk/ontology/actions/recordVesselMovement.ts",
+      "sha256": "f006790241b10b971e603d6cc9813cee8af12be112bfc098abd06b127c95a0b8"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleAidsInspection.ts",
+      "sha256": "bc50f42770692efd43f978a56e50a5ca9d9ac30b89650288f8045532ae14f425"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a61a2f2682f554e49e3ab1900e3de97e3e2d87a6b37f00820dc0943725617158"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "d3830e627136880f05d8e5604b0c2570afcae63e1129cb8d31f1e15362c5e470"
+    },
+    {
+      "path": "sdk/ontology/objects/AidsToNavigationFacility.ts",
+      "sha256": "37b87056e21ea15528a8fcc5cccea8056b7ae21938dee48e83f2c5b705c6a813"
+    },
+    {
+      "path": "sdk/ontology/objects/BerthAssignment.ts",
+      "sha256": "bd72b22fd7164d6d11f42ebbc3a175deae932badeac4273962258a6fbb0c39b3"
+    },
+    {
+      "path": "sdk/ontology/objects/NavigationClearanceHistory.ts",
+      "sha256": "bd0b0a5f3843cf0243161ebc7ae3061f26271b31cf08c186423ff789a9d0cc33"
+    },
+    {
+      "path": "sdk/ontology/objects/NavigationSafetyConcern.ts",
+      "sha256": "9f228613ec3d62c6ab38e39ff93abf5689744cc9336a50eed19e3010eb461a98"
+    },
+    {
+      "path": "sdk/ontology/objects/PilotageBooking.ts",
+      "sha256": "51b1cedc346c7846d1c4bb359ed9b11bb2064c595c5c78de0097a50506dfa759"
+    },
+    {
+      "path": "sdk/ontology/objects/VesselMovementRecord.ts",
+      "sha256": "ed1c651d3636e1647b30b1eb0dbae1378100998afd96fa4e78851701e06cce4c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

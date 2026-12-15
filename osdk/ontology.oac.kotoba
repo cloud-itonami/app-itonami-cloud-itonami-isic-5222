@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5222
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.portauthorityharborops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5222")
+  (:iri-base "https://itonami.cloud/ns/port-authority-harbor-ops#")
+
+  (class :port-authority-harbor-ops/BerthAssignment
+    (:extends [:kotoba/Resource])
+    (:implements [:port-authority-harbor-ops/DomainGovernedArtifact])
+    (:primary-key :port-authority-harbor-ops/berthAssignmentId)
+    (:required [:port-authority-harbor-ops/berthAssignmentId :port-authority-harbor-ops/vesselImoNumber :port-authority-harbor-ops/berthNumber :port-authority-harbor-ops/arrivalTimestamp :port-authority-harbor-ops/departureTimestamp :port-authority-harbor-ops/tugRequired :port-authority-harbor-ops/pilotRequired :port-authority-harbor-ops/movementRecordId :port-authority-harbor-ops/clearanceEntryId])
+    (:invariant "Any proposal to directly finalize a berth or navigation-safety clearance is a hard, permanent block; only qualified operators with verified")
+    (:meaning "governance"))
+
+  (class :port-authority-harbor-ops/NavigationSafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:port-authority-harbor-ops/DomainGovernedArtifact])
+    (:primary-key :port-authority-harbor-ops/concernId)
+    (:required [:port-authority-harbor-ops/concernId :port-authority-harbor-ops/severityLevel :port-authority-harbor-ops/locationCoordinates :port-authority-harbor-ops/reportedByOperatorId :port-authority-harbor-ops/reportTimestamp :port-authority-harbor-ops/resolved :port-authority-harbor-ops/facilityId])
+    (:invariant "Navigation safety concerns must be classified per the incident-severity DMN before any clearance decision can be recorded; unresolved critic")
+    (:meaning "safety-scope"))
+
+  (class :port-authority-harbor-ops/AidsToNavigationFacility
+    (:extends [:kotoba/Resource])
+    (:implements [:port-authority-harbor-ops/DomainGovernedArtifact])
+    (:primary-key :port-authority-harbor-ops/facilityId)
+    (:required [:port-authority-harbor-ops/facilityId :port-authority-harbor-ops/facilityType :port-authority-harbor-ops/lastInspectionTimestamp :port-authority-harbor-ops/inspectionResult :port-authority-harbor-ops/roboticsAssisted :port-authority-harbor-ops/maintenanceDueDate])
+    (:invariant "Every vessel movement record must be reconciled within 24 hours of exit; unreconciled movements exceeding 72 hours trigger an escalation to")
+    (:meaning "reconciliation"))
+
+  (class :port-authority-harbor-ops/VesselMovementRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:port-authority-harbor-ops/DomainGovernedArtifact])
+    (:primary-key :port-authority-harbor-ops/movementRecordId)
+    (:required [:port-authority-harbor-ops/movementRecordId :port-authority-harbor-ops/vesselName :port-authority-harbor-ops/entryTimestamp :port-authority-harbor-ops/exitTimestamp :port-authority-harbor-ops/reconciliationStatus :port-authority-harbor-ops/clearanceGranted :port-authority-harbor-ops/bookingId])
+    (:invariant "Robotics-assisted inspections must produce a machine-readable inspection result; manual overrides require dual-operator approval and are log")
+    (:meaning "inspection"))
+
+  (class :port-authority-harbor-ops/PilotageBooking
+    (:extends [:kotoba/Resource])
+    (:implements [:port-authority-harbor-ops/DomainGovernedArtifact])
+    (:primary-key :port-authority-harbor-ops/bookingId)
+    (:required [:port-authority-harbor-ops/bookingId :port-authority-harbor-ops/requestedVesselImo :port-authority-harbor-ops/requestedStartTimestamp :port-authority-harbor-ops/assignedPilotId :port-authority-harbor-ops/bookingStatus :port-authority-harbor-ops/feeAmount])
+    (:invariant "Pilotage bookings cannot be confirmed if the assigned pilot already has overlapping commitments; the scheduler must propose alternative pilo")
+    (:meaning "scheduling"))
+
+  (class :port-authority-harbor-ops/NavigationClearanceHistory
+    (:extends [:kotoba/Resource])
+    (:implements [:port-authority-harbor-ops/DomainGovernedArtifact])
+    (:primary-key :port-authority-harbor-ops/clearanceEntryId)
+    (:required [:port-authority-harbor-ops/clearanceEntryId :port-authority-harbor-ops/decisionTimestamp :port-authority-harbor-ops/decisionOutcome :port-authority-harbor-ops/operatorSignatureId :port-authority-harbor-ops/relatedConcernId :port-authority-harbor-ops/immutable :port-authority-harbor-ops/concernId])
+    (:invariant "All navigation clearance history entries are immutable once written; no action type may modify or delete an existing clearance entry.")
+    (:meaning "audit"))
+
+  (relation :port-authority-harbor-ops/vesselMovementToBerthAssignment
+    (:from :port-authority-harbor-ops/VesselMovementRecord)
+    (:to :port-authority-harbor-ops/BerthAssignment)
+    (:foreign-key :port-authority-harbor-ops/movementRecordId))
+
+  (relation :port-authority-harbor-ops/navigationSafetyConcernToClearanceHistory
+    (:from :port-authority-harbor-ops/NavigationSafetyConcern)
+    (:to :port-authority-harbor-ops/NavigationClearanceHistory)
+    (:foreign-key :port-authority-harbor-ops/concernId))
+
+  (relation :port-authority-harbor-ops/pilotageBookingToVesselMovementRecord
+    (:from :port-authority-harbor-ops/PilotageBooking)
+    (:to :port-authority-harbor-ops/VesselMovementRecord)
+    (:foreign-key :port-authority-harbor-ops/bookingId))
+
+  (relation :port-authority-harbor-ops/aidsToNavigationFacilityToNavigationSafetyConcer
+    (:from :port-authority-harbor-ops/AidsToNavigationFacility)
+    (:to :port-authority-harbor-ops/NavigationSafetyConcern)
+    (:foreign-key :port-authority-harbor-ops/facilityId))
+
+  (relation :port-authority-harbor-ops/navigationClearanceHistoryToBerthAssignment
+    (:from :port-authority-harbor-ops/NavigationClearanceHistory)
+    (:to :port-authority-harbor-ops/BerthAssignment)
+    (:foreign-key :port-authority-harbor-ops/clearanceEntryId))
+
+  (action :port-authority-harbor-ops/flag-navigation-safety-concern
+    (:target :port-authority-harbor-ops/NavigationSafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new navigation safety concern record with severity classification per the incident-severity DMN, assigned to the reporting qualified operator."))
+
+  (action :port-authority-harbor-ops/book-pilotage-service
+    (:target :port-authority-harbor-ops/PilotageBooking)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a pilotage booking for a vessel, validating the vessel's IMO number and checking berth availability before confirming the request."))
+
+  (action :port-authority-harbor-ops/record-vessel-movement
+    (:target :port-authority-harbor-ops/VesselMovementRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a vessel's entry or exit from controlled waters, triggering reconciliation workflow and linking to any existing berth assignments."))
+
+  (action :port-authority-harbor-ops/schedule-aids-inspection
+    (:target :port-authority-harbor-ops/AidsToNavigationFacility)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedules a robotics-assisted inspection for an aids-to-navigation facility, updating the maintenance due date and inspection result upon completion."))
+
+  (action :port-authority-harbor-ops/grant-navigation-clearance
+    (:target :port-authority-harbor-ops/NavigationClearanceHistory)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records an immutable audit-ledger entry for a navigation clearance decision, requiring qualified operator identity verification and linking to relevant safety concerns."))
+
+  (action :port-authority-harbor-ops/assign-berth-to-vessel
+    (:target :port-authority-harbor-ops/BerthAssignment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Allocates a specific berth to a vessel for a defined time window, checking for conflicts with existing assignments and verifying tug/pilot requirements."))
+
+)
