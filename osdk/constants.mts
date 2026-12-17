@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-5222" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-522-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.portauthorityharborops" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic5222" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic5222" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Community Port Authority & Harbor Operations" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 5222 — port authority and harbor operations including navigation-safety scope management, aids-to-navigation inspection, berth/anchorage monitoring, and vessel-movement booking" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/port-authority-harbor-ops-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-5222 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-5222: cloud-itonami-5222" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic5222ToRepositoryAnchor",
+    "fromObject": "Isic5222SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic5222ToCanonicalParent",
+    "fromObject": "Isic5222SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-5222-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "BerthAssignment": "berthAssignmentId",
-  "NavigationSafetyConcern": "concernId",
-  "AidsToNavigationFacility": "facilityId",
-  "VesselMovementRecord": "movementRecordId",
-  "PilotageBooking": "bookingId",
-  "NavigationClearanceHistory": "clearanceEntryId"
+  "Isic5222SchemeEntry": "schemeEntryId",
+  "Isic5222ConceptNode": "conceptNodeId",
+  "Isic5222CrosswalkEdge": "crosswalkEdgeId",
+  "Isic5222Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "flag-navigation-safety-concern": {
-    "objectType": "NavigationSafetyConcern",
-    "primaryKey": "concernId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic5222SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "book-pilotage-service": {
-    "objectType": "PilotageBooking",
-    "primaryKey": "bookingId"
+  "register-concept-node": {
+    "objectType": "Isic5222ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "record-vessel-movement": {
-    "objectType": "VesselMovementRecord",
-    "primaryKey": "movementRecordId"
-  },
-  "schedule-aids-inspection": {
-    "objectType": "AidsToNavigationFacility",
-    "primaryKey": "facilityId"
-  },
-  "grant-navigation-clearance": {
-    "objectType": "NavigationClearanceHistory",
-    "primaryKey": "clearanceEntryId"
-  },
-  "assign-berth-to-vessel": {
-    "objectType": "BerthAssignment",
-    "primaryKey": "berthAssignmentId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic5222CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

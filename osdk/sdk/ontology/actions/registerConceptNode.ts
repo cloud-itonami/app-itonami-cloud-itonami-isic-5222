@@ -8,11 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace flagNavigationSafetyConcern {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    concernId: {
-      displayName: 'ConcernId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -35,47 +53,41 @@ export namespace flagNavigationSafetyConcern {
       nullable: false;
       type: 'string';
     };
-    facilityId: {
-      displayName: 'FacilityId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    locationCoordinates: {
-      displayName: 'LocationCoordinates';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    reportedByOperatorId: {
-      displayName: 'ReportedByOperatorId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    reportTimestamp: {
-      displayName: 'ReportTimestamp';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    resolved: {
-      displayName: 'Resolved';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    severityLevel: {
-      displayName: 'SeverityLevel';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,10 +104,16 @@ export namespace flagNavigationSafetyConcern {
   };
 
   /**
-   * Creates a new navigation safety concern record with severity classification per the incident-severity DMN, assigned to the reporting qualified operator.
+   * Deterministically register a ISIC-5222 concept node from the official codebook.
    */
   export interface Params {
-    readonly concernId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,19 +121,17 @@ export namespace flagNavigationSafetyConcern {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly facilityId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly locationCoordinates: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly reportedByOperatorId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reportTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly resolved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly severityLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace flagNavigationSafetyConcern {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new navigation safety concern record with severity classification per the incident-severity DMN, assigned to the reporting qualified operator.
+     * Deterministically register a ISIC-5222 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: flagNavigationSafetyConcern.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<flagNavigationSafetyConcern.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a new navigation safety concern record with severity classification per the incident-severity DMN, assigned to the reporting qualified operator.
+ * Deterministically register a ISIC-5222 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} concernId
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [facilityId]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} locationCoordinates
- * @param {ActionParam.PrimitiveType<"string">} reportedByOperatorId
- * @param {ActionParam.PrimitiveType<"timestamp">} [reportTimestamp]
- * @param {ActionParam.PrimitiveType<"boolean">} [resolved]
- * @param {ActionParam.PrimitiveType<"integer">} severityLevel
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface flagNavigationSafetyConcern extends ActionDefinition<flagNavigationSafetyConcern.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'flagNavigationSafetyConcern';
-    description: 'Creates a new navigation safety concern record with severity classification per the incident-severity DMN, assigned to the reporting qualified operator.';
-    displayName: 'Flag Navigation Safety Concern';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-5222 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      NavigationSafetyConcern: {
+      Isic5222ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: flagNavigationSafetyConcern.ParamsDefinition;
-    rid: 'ri.action.flag-navigation-safety-concern';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'flag-navigation-safety-concern';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: flagNavigationSafetyConcern.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'flagNavigationSafetyConcern';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'flag-navigation-safety-concern';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const flagNavigationSafetyConcern: flagNavigationSafetyConcern = {
-  apiName: 'flagNavigationSafetyConcern',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'flag-navigation-safety-concern',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

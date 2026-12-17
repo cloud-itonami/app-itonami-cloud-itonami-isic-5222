@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { NavigationSafetyConcern } from './NavigationSafetyConcern.js';
-import type { BerthAssignment } from './BerthAssignment.js';
+import type { Isic5222ConceptNode } from './Isic5222ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace NavigationClearanceHistory {
+export namespace Isic5222CrosswalkEdge {
   export type PropertyKeys =
-    | 'clearanceEntryId'
-    | 'concernId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'decisionOutcome'
-    | 'decisionTimestamp'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'immutable'
-    | 'operatorSignatureId'
-    | 'relatedConcernId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly berthAssignments: BerthAssignment.ObjectSet;
-    readonly concern: $SingleLinkAccessor<NavigationSafetyConcern>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic5222ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClearanceEntryId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly clearanceEntryId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConcernId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly concernId: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,15 +58,9 @@ export namespace NavigationClearanceHistory {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionOutcome'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly decisionOutcome: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DecisionTimestamp'
-     */
-    readonly decisionTimestamp: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -89,21 +82,33 @@ export namespace NavigationClearanceHistory {
     /**
      *   property status: active
      *
-     *   display name: 'Immutable'
+     *   display name: 'MappingRelation'
      */
-    readonly immutable: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorSignatureId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatorSignatureId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelatedConcernId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly relatedConcernId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace NavigationClearanceHistory {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<NavigationClearanceHistory, NavigationClearanceHistory.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5222CrosswalkEdge, Isic5222CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NavigationClearanceHistory.Props = keyof NavigationClearanceHistory.Props,
-  > = $Osdk.Instance<NavigationClearanceHistory, OPTIONS, K>;
+    K extends keyof Isic5222CrosswalkEdge.Props = keyof Isic5222CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic5222CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NavigationClearanceHistory.Props = keyof NavigationClearanceHistory.Props,
+    K extends keyof Isic5222CrosswalkEdge.Props = keyof Isic5222CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface NavigationClearanceHistory extends $ObjectTypeDefinition {
+export interface Isic5222CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'NavigationClearanceHistory';
-  primaryKeyApiName: 'clearanceEntryId';
+  apiName: 'Isic5222CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: NavigationClearanceHistory.ObjectSet;
-    props: NavigationClearanceHistory.Props;
-    linksType: NavigationClearanceHistory.Links;
-    strictProps: NavigationClearanceHistory.StrictProps;
-    requiredProps: 'clearanceEntryId';
-    apiName: 'NavigationClearanceHistory';
-    description: "An immutable audit-ledger entry recording navigation-safety clearance decisions made by qualified operators within the port authority's governance scope.";
-    displayName: 'Navigation Clearance History';
+    objectSet: Isic5222CrosswalkEdge.ObjectSet;
+    props: Isic5222CrosswalkEdge.Props;
+    linksType: Isic5222CrosswalkEdge.Links;
+    strictProps: Isic5222CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic5222CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-5222 concepts to external registries.';
+    displayName: 'ISIC-5222 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,30 @@ export interface NavigationClearanceHistory extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      berthAssignments: $ObjectMetadata.Link<BerthAssignment, true>;
-      concern: $ObjectMetadata.Link<NavigationSafetyConcern, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic5222ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'clearanceEntryId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClearanceEntryId'
+       *   display name: 'CanonicalTargetId'
        */
-      clearanceEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConcernId'
+       *   display name: 'ConceptNodeId'
        */
-      concernId: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,15 +193,9 @@ export interface NavigationClearanceHistory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionOutcome'
+       *   display name: 'CrosswalkEdgeId'
        */
-      decisionOutcome: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DecisionTimestamp'
-       */
-      decisionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +217,33 @@ export interface NavigationClearanceHistory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Immutable'
+       *   display name: 'MappingRelation'
        */
-      immutable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorSignatureId'
+       *   display name: 'OntologyVerificationState'
        */
-      operatorSignatureId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelatedConcernId'
+       *   display name: 'RepositoryAnchorId'
        */
-      relatedConcernId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface NavigationClearanceHistory extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.NavigationClearanceHistory';
+    rid: 'ri.Isic5222CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'clearanceEntryId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const NavigationClearanceHistory = {
+export const Isic5222CrosswalkEdge = {
   type: 'object',
-  apiName: 'NavigationClearanceHistory',
+  apiName: 'Isic5222CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'clearanceEntryId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.NavigationClearanceHistory',
+    rid: 'ri.Isic5222CrosswalkEdge',
   },
-} satisfies NavigationClearanceHistory & { internalDoNotUseMetadata: { rid: string } } as NavigationClearanceHistory;
+} satisfies Isic5222CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic5222CrosswalkEdge;
