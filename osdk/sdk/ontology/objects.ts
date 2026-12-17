@@ -1,6 +1,6 @@
-export { AidsToNavigationFacility } from './objects/AidsToNavigationFacility.js';
-export { BerthAssignment } from './objects/BerthAssignment.js';
-export { NavigationClearanceHistory } from './objects/NavigationClearanceHistory.js';
-export { NavigationSafetyConcern } from './objects/NavigationSafetyConcern.js';
-export { PilotageBooking } from './objects/PilotageBooking.js';
-export { VesselMovementRecord } from './objects/VesselMovementRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic5222ConceptNode } from './objects/Isic5222ConceptNode.js';
+export { Isic5222CrosswalkEdge } from './objects/Isic5222CrosswalkEdge.js';
+export { Isic5222Receipt } from './objects/Isic5222Receipt.js';
+export { Isic5222SchemeEntry } from './objects/Isic5222SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

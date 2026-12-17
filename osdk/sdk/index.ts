@@ -1,23 +1,16 @@
-export {
-  assignBerthToVessel,
-  bookPilotageService,
-  flagNavigationSafetyConcern,
-  grantNavigationClearance,
-  recordVesselMovement,
-  scheduleAidsInspection,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AidsToNavigationFacility,
-  BerthAssignment,
-  NavigationClearanceHistory,
-  NavigationSafetyConcern,
-  PilotageBooking,
-  VesselMovementRecord,
+  RepositoryAnchor,
+  Isic5222ConceptNode,
+  Isic5222CrosswalkEdge,
+  Isic5222Receipt,
+  Isic5222SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
